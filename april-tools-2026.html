@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>April Tools 2026 — Bracket Challenge</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700&family=Barlow:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #f5c842;
+    --gold-dark: #c99b10;
+    --blue: #1a3a5c;
+    --blue-light: #2a5080;
+    --blue-mid: #1e4470;
+    --steel: #8ab0cc;
+    --steel-light: #b8d4e8;
+    --bg: #0d2035;
+    --bg2: #112640;
+    --bg3: #162d48;
+    --white: #f0f4f8;
+    --muted: #6b8fa8;
+    --danger: #e05252;
+    --success: #52c07a;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Barlow', sans-serif;
+    background: var(--bg);
+    color: var(--white);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ===== BACKGROUND ===== */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 20% 10%, rgba(26,58,92,0.7) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 50% at 80% 80%, rgba(245,200,66,0.06) 0%, transparent 60%),
+      repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 60px,
+        rgba(255,255,255,0.012) 60px,
+        rgba(255,255,255,0.012) 61px
+      ),
+      repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 60px,
+        rgba(255,255,255,0.012) 60px,
+        rgba(255,255,255,0.012) 61px
+      );
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ===== HEADER ===== */
+  .site-header {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    padding: 36px 24px 24px;
+    border-bottom: 1px solid rgba(245,200,66,0.2);
+    background: linear-gradient(180deg, rgba(13,32,53,0.9) 0%, rgba(13,32,53,0) 100%);
+  }
+
+  .header-eyebrow {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    color: var(--steel);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .header-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(48px, 8vw, 90px);
+    letter-spacing: 6px;
+    color: var(--gold);
+    line-height: 1;
+    text-shadow: 0 0 60px rgba(245,200,66,0.3), 4px 4px 0 rgba(0,0,0,0.4);
+    margin-bottom: 8px;
+  }
+
+  .header-venue {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    color: var(--steel-light);
+    text-transform: uppercase;
+  }
+
+  .header-stats {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+  }
+
+  .stat-pill {
+    background: rgba(245,200,66,0.1);
+    border: 1px solid rgba(245,200,66,0.25);
+    border-radius: 20px;
+    padding: 6px 18px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px;
+    letter-spacing: 1px;
+    color: var(--gold);
+  }
+
+  .stat-pill span {
+    color: var(--white);
+    font-weight: 600;
+  }
+
+  /* ===== TOOLBAR ===== */
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 24px;
+    background: rgba(13,32,53,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(245,200,66,0.15);
+  }
+
+  .toolbar-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .progress-bar-wrap {
+    width: 180px;
+    height: 6px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--gold-dark), var(--gold));
+    border-radius: 3px;
+    transition: width 0.4s ease;
+    width: 0%;
+  }
+
+  .progress-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px;
+    color: var(--steel-light);
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+  }
+
+  .btn {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 7px 18px;
+    border-radius: 4px;
+    cursor: pointer;
+    border: none;
+    transition: all 0.15s;
+  }
+
+  .btn-ghost {
+    background: transparent;
+    border: 1px solid rgba(245,200,66,0.4);
+    color: var(--gold);
+  }
+
+  .btn-ghost:hover {
+    background: rgba(245,200,66,0.12);
+    border-color: var(--gold);
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: var(--bg);
+  }
+
+  .btn-primary:hover {
+    background: #ffd84a;
+    transform: translateY(-1px);
+  }
+
+  /* ===== BRACKET SCROLL WRAPPER ===== */
+  .bracket-scroll {
+    overflow-x: auto;
+    padding: 24px 20px 40px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .bracket-scroll::-webkit-scrollbar {
+    height: 6px;
+  }
+  .bracket-scroll::-webkit-scrollbar-track {
+    background: rgba(255,255,255,0.05);
+    border-radius: 3px;
+  }
+  .bracket-scroll::-webkit-scrollbar-thumb {
+    background: rgba(245,200,66,0.3);
+    border-radius: 3px;
+  }
+
+  /* ===== ROUND HEADERS ===== */
+  .round-headers {
+    display: flex;
+    min-width: 1160px;
+    margin-bottom: 10px;
+    padding: 0 2px;
+  }
+
+  .rh-left, .rh-right {
+    display: flex;
+    flex: 1;
+    gap: 2px;
+  }
+
+  .rh-right { flex-direction: row-reverse; }
+
+  .rh-center {
+    width: 180px;
+    flex-shrink: 0;
+    text-align: center;
+  }
+
+  .round-label {
+    flex: 1;
+    text-align: center;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--steel);
+    padding: 4px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+
+  /* ===== BRACKET BODY ===== */
+  .bracket-body {
+    display: flex;
+    min-width: 1160px;
+    align-items: center;
+    gap: 2px;
+  }
+
+  .half {
+    display: flex;
+    flex: 1;
+    gap: 2px;
+  }
+
+  .half-right {
+    flex-direction: row-reverse;
+  }
+
+  .round-col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  /* ===== REGION BLOCK ===== */
+  .region-block {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .region-header {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--gold);
+    text-align: center;
+    padding: 2px 0 4px;
+    opacity: 0.7;
+  }
+
+  /* ===== MATCHUP ===== */
+  .matchup-wrap {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+
+  .matchup {
+    display: flex;
+    flex-direction: column;
+    border-radius: 4px;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.08);
+    background: var(--bg3);
+    flex-shrink: 0;
+    transition: border-color 0.2s;
+  }
+
+  .matchup:hover {
+    border-color: rgba(245,200,66,0.25);
+  }
+
+  .team-slot {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 6px;
+    min-height: 22px;
+    cursor: pointer;
+    transition: background 0.12s;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    position: relative;
+  }
+
+  .team-slot:last-child { border-bottom: none; }
+
+  .team-slot:hover:not(.empty):not(.decided-loser) {
+    background: rgba(245,200,66,0.14);
+  }
+
+  .team-slot.decided-winner {
+    background: rgba(245,200,66,0.15);
+  }
+
+  .team-slot.decided-loser {
+    opacity: 0.3;
+    cursor: default;
+  }
+
+  .team-slot.empty {
+    cursor: default;
+    opacity: 0.5;
+  }
+
+  .team-slot.just-picked {
+    animation: pickPulse 0.4s ease;
+  }
+
+  @keyframes pickPulse {
+    0% { background: rgba(245,200,66,0.4); }
+    100% { background: rgba(245,200,66,0.15); }
+  }
+
+  .t-seed {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 9px;
+    color: var(--muted);
+    min-width: 12px;
+    text-align: right;
+    flex-shrink: 0;
+  }
+
+  .t-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--steel-light);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex: 1;
+  }
+
+  .team-slot.decided-winner .t-name {
+    color: var(--gold);
+  }
+
+  .team-slot.decided-winner .t-seed {
+    color: var(--gold-dark);
+  }
+
+  /* ===== CENTER COLUMN ===== */
+  .center-col {
+    width: 180px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 0 8px;
+  }
+
+  .ff-label {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 15px;
+    letter-spacing: 3px;
+    color: var(--gold);
+    text-align: center;
+  }
+
+  .ff-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    width: 100%;
+  }
+
+  .ff-slot {
+    background: var(--bg2);
+    border: 1px solid rgba(245,200,66,0.2);
+    border-radius: 4px;
+    padding: 4px 10px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px;
+    color: var(--gold);
+    text-align: center;
+    min-height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    cursor: pointer;
+    transition: background 0.12s, border-color 0.12s;
+  }
+
+  .ff-slot:hover:not(.ff-empty) {
+    background: rgba(245,200,66,0.12);
+    border-color: var(--gold);
+  }
+
+  .ff-slot.ff-empty {
+    color: var(--muted);
+    cursor: default;
+    font-size: 11px;
+  }
+
+  .ff-slot.ff-winner {
+    border-color: var(--gold);
+    background: rgba(245,200,66,0.18);
+    font-weight: 700;
+  }
+
+  .champ-divider {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    margin: 2px 0;
+  }
+
+  .champ-divider-line {
+    flex: 1;
+    height: 1px;
+    background: rgba(245,200,66,0.25);
+  }
+
+  .champ-divider-text {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: var(--gold-dark);
+    white-space: nowrap;
+  }
+
+  .champion-box {
+    width: 100%;
+    background: linear-gradient(135deg, rgba(245,200,66,0.15) 0%, rgba(201,155,16,0.08) 100%);
+    border: 1.5px solid var(--gold);
+    border-radius: 6px;
+    padding: 8px 10px;
+    text-align: center;
+    cursor: default;
+  }
+
+  .champion-trophy {
+    font-size: 20px;
+    display: block;
+    margin-bottom: 2px;
+  }
+
+  .champion-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 16px;
+    letter-spacing: 2px;
+    color: var(--gold);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .champion-empty {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 1px;
+  }
+
+  /* ===== TOAST ===== */
+  .toast {
+    position: fixed;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%) translateY(60px);
+    background: var(--bg2);
+    border: 1px solid rgba(245,200,66,0.4);
+    border-radius: 6px;
+    padding: 10px 22px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 14px;
+    color: var(--gold);
+    letter-spacing: 0.5px;
+    z-index: 999;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .toast.show {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+  }
+
+  /* ===== REGION DIVIDER ===== */
+  .region-spacer {
+    height: 6px;
+    flex-shrink: 0;
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 768px) {
+    .header-title { font-size: 40px; }
+    .header-stats { gap: 10px; }
+    .stat-pill { font-size: 11px; padding: 4px 12px; }
+    .toolbar { padding: 8px 12px; }
+    .progress-bar-wrap { width: 100px; }
+  }
+
+  /* ===== CONNECTOR LINES (CSS only) ===== */
+  .matchup-wrap {
+    position: relative;
+  }
+
+  /* Subtle glow on champion */
+  .champion-box.has-champion {
+    box-shadow: 0 0 30px rgba(245,200,66,0.2);
+    animation: champGlow 2s ease-in-out infinite alternate;
+  }
+
+  @keyframes champGlow {
+    from { box-shadow: 0 0 20px rgba(245,200,66,0.15); }
+    to { box-shadow: 0 0 40px rgba(245,200,66,0.35); }
+  }
+
+  /* ===== REGION LABELS (vertical, side panels) ===== */
+  .region-tag {
+    writing-mode: vertical-lr;
+    text-orientation: mixed;
+    transform: rotate(180deg);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: rgba(245,200,66,0.35);
+    padding: 0 2px;
+    user-select: none;
+    flex-shrink: 0;
+  }
+
+  .half-top, .half-bot {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="header-eyebrow">Tournament Challenge · 2026</div>
+  <div class="header-title">April Tools 2026</div>
+  <div class="header-venue">Wayne Manor · #AprilTools2026_Swap</div>
+  <div class="header-stats">
+    <div class="stat-pill">Picks: <span id="picks-made">0</span> / 63</div>
+    <div class="stat-pill">Regions: <span>4</span></div>
+    <div class="stat-pill">Teams: <span>64</span></div>
+  </div>
+</header>
+
+<!-- TOOLBAR -->
+<div class="toolbar">
+  <div class="toolbar-left">
+    <div class="progress-label" id="progress-text">0 of 63 games picked</div>
+    <div class="progress-bar-wrap">
+      <div class="progress-bar-fill" id="progress-bar"></div>
+    </div>
+  </div>
+  <div style="display:flex;gap:10px;">
+    <button class="btn btn-ghost" onclick="resetBracket()">↺ Reset</button>
+    <button class="btn btn-primary" onclick="copyShareLink()">Share Bracket</button>
+  </div>
+</div>
+
+<!-- BRACKET -->
+<div class="bracket-scroll">
+  <div class="round-headers" id="round-headers"></div>
+  <div class="bracket-body" id="bracket-body"></div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+const REGIONS = {
+  hammer: {
+    name: "Hammer",
+    teams: [
+      [1,"Harssh G"],[16,"Ben N"],[8,"Nate K"],[9,"Berkay P"],
+      [5,"Aviv S"],[12,"Gabe D"],[4,"Ricky A"],[13,"JaJ P"],
+      [6,"Kozmo R"],[11,"Trey F"],[3,"Danny D"],[14,"Seb P"],
+      [7,"Marco S"],[10,"Jaime C"],[2,"Kevin E"],[15,"Davis S"]
+    ]
+  },
+  drill: {
+    name: "Drill",
+    teams: [
+      [1,"Tuna K"],[16,"Sam N"],[8,"Eli L"],[9,"Reilly S"],
+      [5,"Lance L"],[12,"Jacob S"],[4,"Alex S"],[13,"Jago S"],
+      [6,"Seb A"],[11,"Ernesto H"],[3,"Michael Z"],[14,"Nacho A"],
+      [7,"Biko T"],[10,"Matthew K"],[2,"Daniel D"],[15,"Isaac S"]
+    ]
+  },
+  wrench: {
+    name: "Wrench",
+    teams: [
+      [1,"Jonathan O"],[16,"Nikhil O"],[8,"Ben G"],[9,"Bernard B"],
+      [5,"Cy G"],[12,"Iuril B"],[4,"Will H"],[13,"Cole M"],
+      [6,"Rafa K"],[11,"Zach C"],[3,"Sarva A"],[14,"Hamza Z"],
+      [7,"Karl S"],[10,"Finn M"],[2,"Eric B"],[15,"Zain R"]
+    ]
+  },
+  chisel: {
+    name: "Chisel",
+    teams: [
+      [1,"Aggelos C"],[16,"Pietro F"],[8,"Rapha D"],[9,"Tejas S"],
+      [5,"Alwin P"],[12,"Ben E"],[4,"Leon Z"],[13,"Mert B"],
+      [6,"Jarrett H"],[11,"Luke F"],[3,"Elliot B"],[14,"Ethan R"],
+      [7,"Charlie N"],[10,"Sinan R"],[2,"Ayan S"],[15,"Malachy O"]
+    ]
+  }
+};
+
+let picks = {};
+try { picks = JSON.parse(localStorage.getItem('atb2026_v2') || '{}'); } catch(e) {}
+
+function save() {
+  try { localStorage.setItem('atb2026_v2', JSON.stringify(picks)); } catch(e) {}
+}
+
+function key(region, round, idx) { return `${region}_r${round}_m${idx}`; }
+function ffKey(region) { return `ff_${region}`; }
+const CHAMP_KEY = 'champion';
+
+function getTeamForSlot(region, round, idx) {
+  if (round === 0) {
+    return REGIONS[region].teams[idx] || null;
+  }
+  return picks[key(region, round - 1, Math.floor(idx / 2))] || null;
+}
+
+function getMatchupTeams(region, round, matchIdx) {
+  const t1 = getTeamForSlot(region, round, matchIdx * 2);
+  const t2 = getTeamForSlot(region, round, matchIdx * 2 + 1);
+  return [t1, t2];
+}
+
+function clearDownstream(region, round, matchIdx) {
+  const myKey = key(region, round, matchIdx);
+  const prev = picks[myKey];
+  delete picks[myKey];
+
+  // clear round 3 -> ff
+  if (round === 3) {
+    const fk = ffKey(region);
+    if (picks[fk] && prev && picks[fk][1] === prev[1]) {
+      delete picks[fk];
+      delete picks[CHAMP_KEY];
+    }
+    return;
+  }
+
+  const nextIdx = Math.floor(matchIdx / 2);
+  const nextKey = key(region, round + 1, nextIdx);
+  if (picks[nextKey] && prev && picks[nextKey][1] === prev[1]) {
+    clearDownstream(region, round + 1, nextIdx);
+  }
+}
+
+function pickWinner(region, round, matchIdx, team) {
+  const myKey = key(region, round, matchIdx);
+  const old = picks[myKey];
+
+  if (old && old[1] === team[1]) return; // same pick, no-op
+
+  // If changing pick, clear downstream
+  if (old) {
+    clearDownstream(region, round + 1 > 3 ? 3 : round + 1, Math.floor(matchIdx / 2));
+    if (round === 3) {
+      const fk = ffKey(region);
+      if (picks[fk] && picks[fk][1] === old[1]) {
+        delete picks[fk];
+        delete picks[CHAMP_KEY];
+      }
+    }
+  }
+
+  picks[myKey] = team;
+  save();
+  render();
+  flash(team[1] + ' advances!');
+}
+
+function pickFF(region, team) {
+  const fk = ffKey(region);
+  if (picks[fk] && picks[fk][1] === team[1]) return;
+  if (picks[CHAMP_KEY] && picks[fk] && picks[CHAMP_KEY][1] === picks[fk][1]) {
+    delete picks[CHAMP_KEY];
+  }
+  picks[fk] = team;
+  save();
+  render();
+  flash(team[1] + ' to the Final!');
+}
+
+function pickChamp(team) {
+  picks[CHAMP_KEY] = team;
+  save();
+  render();
+  flash('🏆 ' + team[1] + ' wins it all!');
+}
+
+function countPicks() {
+  let c = 0;
+  Object.values(picks).forEach(v => { if (v) c++; });
+  return c;
+}
+
+function updateProgress() {
+  const n = countPicks();
+  document.getElementById('picks-made').textContent = n;
+  document.getElementById('progress-text').textContent = `${n} of 63 games picked`;
+  document.getElementById('progress-bar').style.width = Math.round(n / 63 * 100) + '%';
+}
+
+function flash(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._t);
+  t._t = setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+function resetBracket() {
+  if (!confirm('Reset all picks?')) return;
+  picks = {};
+  save();
+  render();
+  flash('Bracket reset!');
+}
+
+function copyShareLink() {
+  const url = window.location.href.split('?')[0] + '?p=' + encodeURIComponent(btoa(JSON.stringify(picks)));
+  navigator.clipboard.writeText(url).then(() => flash('Link copied!')).catch(() => flash('Copy URL from address bar'));
+}
+
+// Try load from URL
+try {
+  const u = new URLSearchParams(location.search).get('p');
+  if (u) picks = JSON.parse(atob(decodeURIComponent(u)));
+} catch(e) {}
+
+// =================== RENDER ===================
+const ROUND_NAMES = ['Round of 64', 'Round of 32', 'Sweet 16', 'Elite 8'];
+
+function makeTeamSlot(team, isWinner, isLoser, onClick) {
+  const slot = document.createElement('div');
+  slot.className = 'team-slot' + (team ? '' : ' empty') + (isWinner ? ' decided-winner' : '') + (isLoser ? ' decided-loser' : '');
+
+  const seed = document.createElement('span');
+  seed.className = 't-seed';
+  seed.textContent = team ? team[0] : '';
+
+  const name = document.createElement('span');
+  name.className = 't-name';
+  name.textContent = team ? team[1] : '—';
+  if (team) name.title = team[1];
+
+  slot.appendChild(seed);
+  slot.appendChild(name);
+
+  if (team && !isLoser && onClick) {
+    slot.onclick = () => {
+      slot.classList.add('just-picked');
+      setTimeout(() => slot.classList.remove('just-picked'), 400);
+      onClick(team);
+    };
+  }
+
+  return slot;
+}
+
+function makeMatchup(region, round, matchIdx) {
+  const [t1, t2] = getMatchupTeams(region, round, matchIdx);
+  const winner = picks[key(region, round, matchIdx)] || null;
+
+  const wrap = document.createElement('div');
+  wrap.className = 'matchup-wrap';
+
+  const m = document.createElement('div');
+  m.className = 'matchup';
+
+  const onClick = (team) => pickWinner(region, round, matchIdx, team);
+
+  [t1, t2].forEach(team => {
+    const isWinner = winner && team && winner[1] === team[1];
+    const isLoser = winner && team && winner[1] !== team[1];
+    m.appendChild(makeTeamSlot(team, isWinner, isLoser, (t1 || t2) ? onClick : null));
+  });
+
+  wrap.appendChild(m);
+  return wrap;
+}
+
+function buildRegionRound(region, round) {
+  const matchCount = 8 / Math.pow(2, round);
+  const col = document.createElement('div');
+  col.style.cssText = 'display:flex;flex-direction:column;justify-content:space-around;flex:1;gap:2px;';
+  for (let i = 0; i < matchCount; i++) {
+    col.appendChild(makeMatchup(region, round, i));
+  }
+  return col;
+}
+
+function buildHalf(topRegion, botRegion, mirrored) {
+  const half = document.createElement('div');
+  half.style.cssText = 'display:flex;flex:1;gap:2px;' + (mirrored ? 'flex-direction:row-reverse;' : '');
+
+  for (let r = 0; r < 4; r++) {
+    const col = document.createElement('div');
+    col.style.cssText = 'display:flex;flex-direction:column;gap:4px;flex:1;min-width:92px;';
+
+    const topPart = buildRegionRound(topRegion, r);
+    const spacer = document.createElement('div');
+    spacer.style.height = '8px';
+    const botPart = buildRegionRound(botRegion, r);
+
+    col.appendChild(topPart);
+    col.appendChild(spacer);
+    col.appendChild(botPart);
+    half.appendChild(col);
+  }
+
+  return half;
+}
+
+function buildCenter() {
+  const col = document.createElement('div');
+  col.className = 'center-col';
+
+  // FF label
+  const ffLabel = document.createElement('div');
+  ffLabel.className = 'ff-label';
+  ffLabel.textContent = 'Final Four';
+  col.appendChild(ffLabel);
+
+  const ffGrid = document.createElement('div');
+  ffGrid.className = 'ff-grid';
+
+  // Semi 1: hammer vs wrench
+  const r3HammerWinner = picks[key('hammer', 3, 0)] || null;
+  const r3WrenchWinner = picks[key('wrench', 3, 0)] || null;
+  const r3DrillWinner = picks[key('drill', 3, 0)] || null;
+  const r3ChiselWinner = picks[key('chisel', 3, 0)] || null;
+
+  const ffHammer = picks[ffKey('hammer')] || null;
+  const ffWrench = picks[ffKey('wrench')] || null;
+  const ffDrill = picks[ffKey('drill')] || null;
+  const ffChisel = picks[ffKey('chisel')] || null;
+  const champion = picks[CHAMP_KEY] || null;
+
+  // Semis top: hammer vs wrench
+  [
+    [r3HammerWinner, 'hammer', ffHammer, ffWrench],
+    [r3WrenchWinner, 'wrench', ffHammer, ffWrench],
+  ].forEach(([team, region, ff1, ff2]) => {
+    const slot = document.createElement('div');
+    const isChosen = ff1 && team && ff1[1] === team[1] || ff2 && team && ff2[1] === team[1];
+    slot.className = 'ff-slot' + (team ? '' : ' ff-empty') + (isChosen ? ' ff-winner' : '');
+    slot.textContent = team ? team[1] : '—';
+    if (team) {
+      slot.title = team[1];
+      slot.onclick = () => pickFF(region, team);
+    }
+    ffGrid.appendChild(slot);
+  });
+
+  // Divider
+  const div1 = document.createElement('div');
+  div1.className = 'champ-divider';
+  div1.innerHTML = '<div class="champ-divider-line"></div><div class="champ-divider-text">Championship</div><div class="champ-divider-line"></div>';
+  ffGrid.appendChild(div1);
+
+  // Champion box
+  const champBox = document.createElement('div');
+  champBox.className = 'champion-box' + (champion ? ' has-champion' : '');
+  if (champion) {
+    champBox.innerHTML = `<span class="champion-trophy">🏆</span><div class="champion-name">${champion[1]}</div>`;
+  } else {
+    champBox.innerHTML = `<span class="champion-trophy" style="opacity:0.3">🏆</span><div class="champion-empty">Pick a Champion</div>`;
+  }
+  ffGrid.appendChild(champBox);
+
+  // Second divider
+  const div2 = document.createElement('div');
+  div2.className = 'champ-divider';
+  div2.innerHTML = '<div class="champ-divider-line"></div><div class="champ-divider-text">Final Four</div><div class="champ-divider-line"></div>';
+  ffGrid.appendChild(div2);
+
+  // Semis bottom: drill vs chisel
+  [
+    [r3DrillWinner, 'drill', ffDrill, ffChisel],
+    [r3ChiselWinner, 'chisel', ffDrill, ffChisel],
+  ].forEach(([team, region, ff1, ff2]) => {
+    const slot = document.createElement('div');
+    const isChosen = ff1 && team && ff1[1] === team[1] || ff2 && team && ff2[1] === team[1];
+    slot.className = 'ff-slot' + (team ? '' : ' ff-empty') + (isChosen ? ' ff-winner' : '');
+    slot.textContent = team ? team[1] : '—';
+    if (team) {
+      slot.title = team[1];
+      slot.onclick = () => pickFF(region, team);
+    }
+    ffGrid.appendChild(slot);
+  });
+
+  // Championship picks: ff winners vs each other
+  if (ffHammer || ffWrench || ffDrill || ffChisel) {
+    const champDiv = document.createElement('div');
+    champDiv.className = 'champ-divider';
+    champDiv.innerHTML = '<div class="champ-divider-line"></div><div class="champ-divider-text">Pick Champion</div><div class="champ-divider-line"></div>';
+    ffGrid.appendChild(champDiv);
+
+    const topFF = ffHammer || ffWrench;
+    const botFF = ffDrill || ffChisel;
+
+    [topFF, botFF].forEach(team => {
+      if (!team) return;
+      const slot = document.createElement('div');
+      const isChamp = champion && champion[1] === team[1];
+      slot.className = 'ff-slot' + (isChamp ? ' ff-winner' : '');
+      slot.textContent = team[1];
+      slot.title = team[1];
+      slot.onclick = () => pickChamp(team);
+      ffGrid.appendChild(slot);
+    });
+  }
+
+  col.appendChild(ffGrid);
+  return col;
+}
+
+function buildHeaders() {
+  const rh = document.getElementById('round-headers');
+  rh.innerHTML = '';
+
+  const left = document.createElement('div');
+  left.style.cssText = 'display:flex;flex:1;gap:2px;';
+  ROUND_NAMES.forEach(n => {
+    const d = document.createElement('div');
+    d.className = 'round-label';
+    d.style.flex = '1';
+    d.textContent = n;
+    left.appendChild(d);
+  });
+
+  const center = document.createElement('div');
+  center.style.cssText = 'width:180px;flex-shrink:0;text-align:center;';
+  const cl = document.createElement('div');
+  cl.className = 'round-label';
+  cl.textContent = 'Championship';
+  center.appendChild(cl);
+
+  const right = document.createElement('div');
+  right.style.cssText = 'display:flex;flex:1;gap:2px;flex-direction:row-reverse;';
+  ROUND_NAMES.forEach(n => {
+    const d = document.createElement('div');
+    d.className = 'round-label';
+    d.style.flex = '1';
+    d.textContent = n;
+    right.appendChild(d);
+  });
+
+  rh.appendChild(left);
+  rh.appendChild(center);
+  rh.appendChild(right);
+}
+
+function render() {
+  buildHeaders();
+
+  const body = document.getElementById('bracket-body');
+  body.innerHTML = '';
+
+  body.appendChild(buildHalf('hammer', 'drill', false));
+  body.appendChild(buildCenter());
+  body.appendChild(buildHalf('wrench', 'chisel', true));
+
+  updateProgress();
+}
+
+render();
+</script>
+</body>
+</html>
